@@ -1,51 +1,112 @@
-# Digital Behavioral Identity Platform
+# 🧠 Digital Behavioral Identity Platform (DBIP)
 
-A prototype that builds dynamic user identities from micro-interactions using a rule-based engine.
+> *Who are you, really? Not your name. Not your age. Your behavior.*
 
-## Quick Start
+DBIP builds a **dynamic digital identity** for every user — not from boring surveys, but from how they actually behave. Every click, every preference, every micro-decision shapes who they are in the system. Companies can then use these identities to simulate real user responses before launching a product.
 
-### 1. Backend
+---
+
+## ✨ What It Does
+
+| Feature | Description |
+|---|---|
+| 🔐 Auth | Register & login with JWT-secured sessions |
+| 🖱️ Interactions | Submit micro-interactions (category, price, brand, decision speed) |
+| 🧬 Identity Engine | Rule-based engine computes your behavioral profile in real-time |
+| 📊 Dashboard | Visualize your identity with radar charts and category bars |
+| 🏢 Simulation | Companies input a product and see predicted Like / Neutral / Dislike across all users |
+
+---
+
+## 🧬 How Identity Is Built
+
+No ML. No black box. Pure logic — transparent and explainable.
+
+```
+Price Sensitivity  →  majority of price range choices (low = high sensitivity)
+Brand Preference   →  majority of branded vs generic choices
+Decision Style     →  avg decision time < 10s = Fast, > 20s = Slow
+Category Interests →  top 3 most interacted categories
+```
+
+Every new interaction **instantly updates** the profile. Watch your identity evolve in real-time.
+
+---
+
+## 🚀 Getting Started
+
+**Backend** (Flask, no database needed — runs fully in memory)
 
 ```bash
 cd backend
-cp .env.example .env          # edit if needed
 pip install -r requirements.txt
-python seed.py                # load sample users
-uvicorn app:app --reload
-# API runs at http://localhost:8000
-# Swagger docs at http://localhost:8000/docs
+python app.py
+# API live at http://localhost:8000
 ```
 
-### 2. Frontend
+**Frontend** (React + Vite)
 
 ```bash
 cd frontend
 npm install
 npm run dev
-# App runs at http://localhost:5173
+# App live at http://localhost:5173
 ```
 
-## Demo Accounts (after seeding)
+---
 
-| Email             | Password    |
-|-------------------|-------------|
-| alice@demo.com    | password123 |
-| bob@demo.com      | password123 |
-| carol@demo.com    | password123 |
-| dave@demo.com     | password123 |
+## 🎭 Demo Accounts
 
-## How It Works
+Four pre-loaded users with randomized interaction histories — ready to explore on first launch.
 
-1. User logs in and submits interactions (category, price range, brand preference, decision time)
-2. The Identity Engine recomputes attributes after every interaction
-3. Dashboard shows the live identity with radar + bar charts
-4. Simulation panel lets you enter a product and see predicted responses across all users
+| Email | Password |
+|---|---|
+| alice@demo.com | password123 |
+| bob@demo.com | password123 |
+| carol@demo.com | password123 |
+| dave@demo.com | password123 |
 
-## Identity Engine Rules
+---
 
-| Attribute          | Rule                                                      |
-|--------------------|-----------------------------------------------------------|
-| Price Sensitivity  | Majority of price_range choices (low → High sensitivity)  |
-| Brand Preference   | Majority of brand_preference choices                      |
-| Decision Style     | Avg decision_time < 10s → Fast, > 20s → Slow             |
-| Category Interests | Top 3 most interacted categories                          |
+## 🗂️ Project Structure
+
+```
+digital-behavioral-identity/
+├── backend/
+│   ├── app.py                  # Flask entry point
+│   ├── store.py                # In-memory data store + demo seed
+│   ├── config.py               # JWT config
+│   ├── engine/
+│   │   └── identity_engine.py  # Rule-based identity + simulation logic
+│   └── routes/
+│       ├── auth.py             # Register / Login / Me
+│       ├── interactions.py     # Record interactions
+│       ├── identity.py         # Fetch identity profile
+│       └── simulation.py       # Product simulation across users
+└── frontend/
+    └── src/
+        ├── components/
+        │   ├── Auth/            # Login & Register UI
+        │   ├── Dashboard/       # Identity profile + charts
+        │   ├── Interactions/    # Micro-interaction form
+        │   └── Simulation/      # Company simulation panel
+        └── api/client.js        # Axios instance with JWT interceptor
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend** — React 18, React Router, Recharts, Axios
+- **Backend** — Python 3, Flask, PyJWT, bcrypt
+- **Storage** — In-memory (prototype) — no database required
+
+---
+
+## 💡 Built For
+
+Final year project demonstrating the concept of **behavioral identity profiling** — a privacy-conscious alternative to traditional user surveys, where identity emerges naturally from interaction patterns.
+
+---
+
+<p align="center">Made with curiosity 🧠</p>
