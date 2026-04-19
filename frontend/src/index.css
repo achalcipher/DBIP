@@ -1,0 +1,80 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+a { color: #60a5fa; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+button:hover { opacity: 0.85; }
+
+input, select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+label { font-size: 13px; color: #94a3b8; display: block; margin-top: 12px; }
+
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-success { background: #22c55e; color: #fff; }
+.btn-danger  { background: #ef4444; color: #fff; }
+
+nav {
+  display: flex;
+  gap: 16px;
+  padding: 16px 32px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  align-items: center;
+}
+nav .logo { font-weight: 700; font-size: 18px; color: #60a5fa; flex: 1; }
+
+.page { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #334155;
+  color: #e2e8f0;
+  margin: 4px;
+}
+.badge.green  { background: #166534; color: #bbf7d0; }
+.badge.yellow { background: #713f12; color: #fef08a; }
+.badge.red    { background: #7f1d1d; color: #fecaca; }
+.badge.blue   { background: #1e3a5f; color: #bfdbfe; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+h1 { font-size: 24px; margin-bottom: 8px; }
+h2 { font-size: 18px; margin-bottom: 12px; color: #94a3b8; }
+p  { font-size: 14px; color: #94a3b8; line-height: 1.6; }
